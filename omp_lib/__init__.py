@@ -18,6 +18,48 @@ application compiled without OpenMP support.
 from typing import Any
 
 
+def _warn(message: str) -> None:
+    from sys import stderr
+    print(f'omp: warning: {message}', file=stderr)
+
+
+def _error(message: str) -> None:
+    from sys import stderr
+    print(f'omp: error: {message}', file=stderr)
+    exit(1)
+
+
+class openmp:
+    """
+    A "do nothing" OpenMP context manager for 'with' statements that
+    ignores the passed directives to emulate OpenMP behavior with just
+    one thread and with a serial stub library.
+    """
+
+    def __init__(self, directive: str):
+        """
+        Initialize the no-op OpenMP block
+        """
+        _warn(f"Ignoring directive '{directive}'")
+
+    def __enter__(self):
+        """
+        
+        :return: 
+        """
+        return self
+
+    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
+        """
+        Exit the OpenMP 'with' block.
+        :param exc_type:
+        :param exc_val:
+        :param exc_tb:
+        :return:
+        """
+        pass
+
+
 class omp_lock_t:
     """
     A stub class to represent an OpenMP simple lock (omp_lock_t).
